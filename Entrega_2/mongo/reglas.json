@@ -1,0 +1,46 @@
+[
+  {
+    "tematica": "Salud",
+    "paleta": [
+      "#005B70",
+      "#16876F",
+      "#FFFFFF"
+    ],
+    "tipografias": [
+      "Arial",
+      "Verdana"
+    ],
+    "entidadesRequeridas": [
+      "MedicalOrganization",
+      "MedicalWebPage",
+      "Physician"
+    ],
+    "umbrales": {
+      "distanciaRGB": 115,
+      "aceptableDesde": 40,
+      "apropiadoDesde": 75
+    }
+  },
+  {
+    "tematica": "EducacionUniversitaria",
+    "paleta": [
+      "#183C70",
+      "#B88828",
+      "#FFFFFF"
+    ],
+    "tipografias": [
+      "Georgia",
+      "Arial"
+    ],
+    "entidadesRequeridas": [
+      "CollegeOrUniversity",
+      "Course",
+      "WebPage"
+    ],
+    "umbrales": {
+      "distanciaRGB": 105,
+      "aceptableDesde": 40,
+      "apropiadoDesde": 75
+    }
+  }
+]

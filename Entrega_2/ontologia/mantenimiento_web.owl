@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xml:base="https://example.org/semweb" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:sw="https://example.org/semweb#">
+  <owl:Ontology rdf:about="https://example.org/semweb">
+    <rdfs:label xml:lang="es">Ontología de mantenimiento web y perfiles temáticos</rdfs:label>
+    <owl:versionInfo>1.0</owl:versionInfo>
+  </owl:Ontology>
+  <owl:Class rdf:about="#BuenasPracticas">
+    <rdfs:label xml:lang="es">Buenas prácticas</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="#SEO">
+    <rdfs:label xml:lang="es">Posicionamiento en buscadores</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#BuenasPracticas"/>
+  </owl:Class>
+  <owl:Class rdf:about="#Accesibilidad">
+    <rdfs:label xml:lang="es">Accesibilidad</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#BuenasPracticas"/>
+  </owl:Class>
+  <owl:Class rdf:about="#Rendimiento">
+    <rdfs:label xml:lang="es">Rendimiento</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#BuenasPracticas"/>
+  </owl:Class>
+  <owl:Class rdf:about="#EstadoSitio">
+    <rdfs:label xml:lang="es">Estado del sitio</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="#Recomendacion">
+    <rdfs:label xml:lang="es">Recomendación</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="#Hallazgo">
+    <rdfs:label xml:lang="es">Hallazgo</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="#InformeAuditoria">
+    <rdfs:label xml:lang="es">Informe de auditoría</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="#Tematica">
+    <rdfs:label xml:lang="es">Temática</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="#PerfilSalud">
+    <rdfs:label xml:lang="es">Perfil de salud</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Tematica"/>
+    <owl:disjointWith rdf:resource="#PerfilEducativo"/>
+  </owl:Class>
+  <owl:Class rdf:about="#PerfilEducativo">
+    <rdfs:label xml:lang="es">Perfil de educación universitaria</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Tematica"/>
+  </owl:Class>
+  <owl:Class rdf:about="#Descriptor">
+    <rdfs:label xml:lang="es">Descriptor de una entidad exigida</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="#EntidadWeb">
+    <rdfs:label xml:lang="es">Entidad descrita en una página</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="#EntidadSalud">
+    <rdfs:label xml:lang="es">Entidad de salud</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#EntidadWeb"/>
+  </owl:Class>
+  <owl:Class rdf:about="#EntidadEducativa">
+    <rdfs:label xml:lang="es">Entidad educativa</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#EntidadWeb"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://schema.org/MedicalOrganization">
+    <rdfs:label xml:lang="es">Organización médica</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#EntidadSalud"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://schema.org/Hospital">
+    <rdfs:label xml:lang="es">Hospital</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://schema.org/MedicalOrganization"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://schema.org/Physician">
+    <rdfs:label xml:lang="es">Consultorio o profesional médico</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#EntidadSalud"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://schema.org/WebPage">
+    <rdfs:label xml:lang="es">Página web</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#EntidadWeb"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://schema.org/MedicalWebPage">
+    <rdfs:label xml:lang="es">Página de información médica</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://schema.org/WebPage"/>
+    <rdfs:subClassOf rdf:resource="#EntidadSalud"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://schema.org/CollegeOrUniversity">
+    <rdfs:label xml:lang="es">Institución universitaria</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#EntidadEducativa"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://schema.org/Course">
+    <rdfs:label xml:lang="es">Curso</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#EntidadEducativa"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="#requiereEntidad">
+    <rdfs:domain rdf:resource="#Tematica"/>
+    <rdfs:range rdf:resource="#Descriptor"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#tieneEstado">
+    <rdfs:domain rdf:resource="#InformeAuditoria"/>
+    <rdfs:range rdf:resource="#EstadoSitio"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#sugiereAccion">
+    <rdfs:domain rdf:resource="#Hallazgo"/>
+    <rdfs:range rdf:resource="#Recomendacion"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#afectaPractica">
+    <rdfs:domain rdf:resource="#Hallazgo"/>
+    <rdfs:range rdf:resource="#BuenasPracticas"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="#tipoSchema">
+    <rdfs:domain rdf:resource="#Descriptor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#puntuacion">
+    <rdfs:domain rdf:resource="#InformeAuditoria"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:NamedIndividual rdf:about="#Salud">
+    <rdf:type rdf:resource="#PerfilSalud"/>
+    <sw:requiereEntidad rdf:resource="#ExigeMedicalOrganization"/>
+    <sw:requiereEntidad rdf:resource="#ExigeMedicalWebPage"/>
+    <sw:requiereEntidad rdf:resource="#ExigePhysician"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#ExigeMedicalOrganization">
+    <rdf:type rdf:resource="#Descriptor"/>
+    <sw:tipoSchema rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MedicalOrganization</sw:tipoSchema>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#ExigeMedicalWebPage">
+    <rdf:type rdf:resource="#Descriptor"/>
+    <sw:tipoSchema rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MedicalWebPage</sw:tipoSchema>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#ExigePhysician">
+    <rdf:type rdf:resource="#Descriptor"/>
+    <sw:tipoSchema rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Physician</sw:tipoSchema>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#EducacionUniversitaria">
+    <rdf:type rdf:resource="#PerfilEducativo"/>
+    <sw:requiereEntidad rdf:resource="#ExigeCollegeOrUniversity"/>
+    <sw:requiereEntidad rdf:resource="#ExigeCourse"/>
+    <sw:requiereEntidad rdf:resource="#ExigeWebPage"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#ExigeCollegeOrUniversity">
+    <rdf:type rdf:resource="#Descriptor"/>
+    <sw:tipoSchema rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CollegeOrUniversity</sw:tipoSchema>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#ExigeCourse">
+    <rdf:type rdf:resource="#Descriptor"/>
+    <sw:tipoSchema rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Course</sw:tipoSchema>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#ExigeWebPage">
+    <rdf:type rdf:resource="#Descriptor"/>
+    <sw:tipoSchema rdf:datatype="http://www.w3.org/2001/XMLSchema#string">WebPage</sw:tipoSchema>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Critico">
+    <rdf:type rdf:resource="#EstadoSitio"/>
+    <rdfs:label xml:lang="es">Crítico</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Aceptable">
+    <rdf:type rdf:resource="#EstadoSitio"/>
+    <rdfs:label xml:lang="es">Aceptable</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Excelente">
+    <rdf:type rdf:resource="#EstadoSitio"/>
+    <rdfs:label xml:lang="es">Excelente</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#PracticaMetadatos">
+    <rdf:type rdf:resource="#SEO"/>
+    <rdfs:label xml:lang="es">Entidades requeridas sin declarar</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CompletarMarcado">
+    <rdf:type rdf:resource="#Recomendacion"/>
+    <rdfs:label xml:lang="es">Añadir marcado Schema.org para las entidades que ofrece la página y comprobar que coincide con su contenido visible.</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#FalloMetadatos">
+    <rdf:type rdf:resource="#Hallazgo"/>
+    <rdfs:label xml:lang="es">Entidades requeridas sin declarar</rdfs:label>
+    <sw:sugiereAccion rdf:resource="#CompletarMarcado"/>
+    <sw:afectaPractica rdf:resource="#PracticaMetadatos"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#PracticaTextoAlternativo">
+    <rdf:type rdf:resource="#Accesibilidad"/>
+    <rdfs:label xml:lang="es">Imágenes sin atributo alt</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#DescribirImagen">
+    <rdf:type rdf:resource="#Recomendacion"/>
+    <rdfs:label xml:lang="es">Escribir una alternativa para cada imagen informativa y usar alt vacío en las imágenes decorativas.</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#FalloTextoAlternativo">
+    <rdf:type rdf:resource="#Hallazgo"/>
+    <rdfs:label xml:lang="es">Imágenes sin atributo alt</rdfs:label>
+    <sw:sugiereAccion rdf:resource="#DescribirImagen"/>
+    <sw:afectaPractica rdf:resource="#PracticaTextoAlternativo"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#PracticaEstilo">
+    <rdf:type rdf:resource="#Accesibilidad"/>
+    <rdfs:label xml:lang="es">Estilo fuera del perfil temático</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#AlinearEstilo">
+    <rdf:type rdf:resource="#Recomendacion"/>
+    <rdfs:label xml:lang="es">Ajustar los colores y la primera familia tipográfica declarada a la regla de la temática.</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#FalloEstilo">
+    <rdf:type rdf:resource="#Hallazgo"/>
+    <rdfs:label xml:lang="es">Estilo fuera del perfil temático</rdfs:label>
+    <sw:sugiereAccion rdf:resource="#AlinearEstilo"/>
+    <sw:afectaPractica rdf:resource="#PracticaEstilo"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#PracticaCarga">
+    <rdf:type rdf:resource="#Rendimiento"/>
+    <rdfs:label xml:lang="es">Respuesta o marcado con incidencias</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#RevisarCarga">
+    <rdf:type rdf:resource="#Recomendacion"/>
+    <rdfs:label xml:lang="es">Revisar el tiempo de descarga del HTML y corregir los errores de análisis del marcado.</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#FalloCarga">
+    <rdf:type rdf:resource="#Hallazgo"/>
+    <rdfs:label xml:lang="es">Respuesta o marcado con incidencias</rdfs:label>
+    <sw:sugiereAccion rdf:resource="#RevisarCarga"/>
+    <sw:afectaPractica rdf:resource="#PracticaCarga"/>
+  </owl:NamedIndividual>
+</rdf:RDF>

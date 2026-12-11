@@ -1,0 +1,14 @@
+{
+  "name": "sem-web-advisor-api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/servidor.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongodb": "~6.21.0"
+  }
+}

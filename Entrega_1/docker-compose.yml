@@ -1,0 +1,29 @@
+name: sem-web-advisor
+services:
+  mongo:
+    image: mongo:7.0
+    volumes:
+      - datos-mongo:/data/db
+      - ./mongo/init-db.js:/docker-entrypoint-initdb.d/10-init-db.js:ro
+      - ./mongo/reglas.json:/opt/semweb/reglas.json:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--host", "mongo", "--eval", "quit(db.getSiblingDB('SemWeb').ReglasTematicas.countDocuments() >= 2 ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  xmpp:
+    build: ./xmpp
+    environment:
+      XMPP_PASSWORD: ${XMPP_PASSWORD:-aula-semweb}
+    ports:
+      - "127.0.0.1:5222:5222"
+    volumes:
+      - datos-xmpp:/var/lib/prosody
+    healthcheck:
+      test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/5222"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+volumes:
+  datos-mongo:
+  datos-xmpp:

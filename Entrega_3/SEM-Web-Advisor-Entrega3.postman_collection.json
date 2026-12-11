@@ -1,0 +1,160 @@
+{
+  "info": {
+    "name": "SEM-Web-Advisor Entrega 3 (Express)",
+    "description": "Peticiones al API Gateway Express a traves de Nginx (puerto 8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Tematicas disponibles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8080/api/tematicas"
+      }
+    },
+    {
+      "name": "2 - Auditar pagina correcta (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/auditar",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"http://127.0.0.1:8000/ejemplos/salud.html\",\n  \"tematica\": \"Salud\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) { pm.collectionVariables.set('id', pm.response.json()['@id'].replace('urn:uuid:', '')); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Auditar pagina con fallos (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/auditar",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"http://127.0.0.1:8000/ejemplos/incompleta.html\",\n  \"tematica\": \"Salud\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "4 - Error: tematica inexistente (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/auditar",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"http://127.0.0.1:8000/ejemplos/salud.html\",\n  \"tematica\": \"Deportes\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5 - Error: URL invalida (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/auditar",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"ftp://archivos.ejemplo.com\",\n  \"tematica\": \"Salud\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "6 - Error: URL caida (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/auditar",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://esta-pagina-no-existe-semweb.com/\",\n  \"tematica\": \"Salud\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "7 - Historial (ultimas 5)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8080/api/auditorias?limite=5"
+      }
+    },
+    {
+      "name": "8 - Abrir auditoria guardada (usa el id de la 2)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8080/api/auditorias/{{id}}"
+      }
+    }
+  ]
+}
